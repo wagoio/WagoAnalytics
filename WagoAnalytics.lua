@@ -34,6 +34,7 @@ local registeredAddons, playerSpecs, playerAddons, variableCount = {}, {}, {}, {
 local isRetail = WOW_PROJECT_ID == (WOW_PROJECT_MAINLINE or 1)
 local isMop = WOW_PROJECT_ID == (WOW_PROJECT_MISTS_CLASSIC or 19)
 local isCata = WOW_PROJECT_ID == (WOW_PROJECT_CATACLYSM_CLASSIC or 14)
+local isForever = WOW_PROJECT_ID == (WOW_PROJECT_CAMELOT or 18)
 
 do
 	local tostring, pairs, ipairs, debugstack, debuglocals, tIndexOf, tinsert, match =
@@ -92,7 +93,7 @@ do
 					tinsert(playerSpecs, playerSpec)
 				end
 			end
-		elseif isMop then
+		elseif isMop or isForever then
 			local currentSpec = C_SpecializationInfo.GetSpecialization()
 			if currentSpec then
 				local playerSpec = C_SpecializationInfo.GetSpecializationInfo(currentSpec)
@@ -118,7 +119,7 @@ do
 	frame:RegisterEvent("ADDON_ACTION_BLOCKED")
 	frame:RegisterEvent("ADDON_ACTION_FORBIDDEN")
 	frame:RegisterEvent("LUA_WARNING")
-	if isRetail then
+	if isRetail or isForever then
 		frame:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
 	end
 

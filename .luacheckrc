@@ -21,14 +21,15 @@ globals = {
 	"WOW_PROJECT_MAINLINE",
 	"WOW_PROJECT_MISTS_CLASSIC",
 	"WOW_PROJECT_CATACLYSM_CLASSIC",
+	"WOW_PROJECT_CAMELOT",
 	"WOW_PROJECT_ID",
 
 	-- WoW API
 	"C_AddOns.GetAddOnInfo",
 	"C_AddOns.GetAddOnMetadata",
 	"C_AddOns.GetNumAddOns",
-	"C_SpecializationInfo.GetSpecialization", -- MoP only
-	"C_SpecializationInfo.GetSpecializationInfo", -- MoP only
+	"C_SpecializationInfo.GetSpecialization", -- MoP and Forever only
+	"C_SpecializationInfo.GetSpecializationInfo", -- MoP and Forever only
 	"CreateCircularBuffer",
 	"CreateFrame",
 	"GetAddOnInfo",
